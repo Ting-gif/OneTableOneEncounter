@@ -2,7 +2,7 @@
 
 ## 環境需求
 
-- Node.js：版本見 `.nvmrc`（有裝 nvm 的話，在根目錄執行 `nvm install` 即可安裝並切換）
+- Node.js 26
 
 ## 啟動專案
 
@@ -25,16 +25,6 @@ npm run dev
 | `npm start` | 一般啟動，不會自動重啟 |
 
 3000 被占用時，可以換一個 port（macOS / Linux）：`PORT=3001 npm run dev`
-
-## 測試帳號
-
-目前登入還沒有接後端，密碼隨便填。
-
-| 身分 | Email |
-| --- | --- |
-| 玩家 | `player@example.com` |
-| 主持人 | `host@example.com` |
-| 店家 | `store@example.com` |
 
 ## 專案結構
 
