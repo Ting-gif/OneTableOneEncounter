@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>待審核申請｜一桌一會</title>
+    <meta name="theme-color" content="#070D1A" />
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Jost:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/dark-mystery.css" />
+    <link rel="stylesheet" href="css/app.css" />
+  </head>
+  <body data-nav="store-pending.html" data-roles="store">
+    <div class="d-flex flex-column min-vh-100">
+      <a class="skip-link" href="#main">跳至主要內容</a>
+      <header class="site-header" id="siteHeader"></header>
+      <main id="main" class="flex-grow-1" tabindex="-1">
+        <div class="page-top">
+          <div class="container">
+            <nav aria-label="目前位置">
+              <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="store-dashboard.html">店家首頁</a></li>
+                <li class="breadcrumb-item active" aria-current="page">待審核申請</li>
+              </ol>
+            </nav>
+            <div class="page-top-row">
+              <div>
+                <h1>待審核申請</h1>
+                <p class="lead-sub">
+                  分成兩個分頁：主持人想借包廂開場次的「場次申請」，以及玩家想在你店裡當主持人的「主持人申請」。展開就能看詳情並回覆。
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <section class="container body-pad">
+          <ul class="tabs" role="tablist">
+            <li>
+              <button type="button" role="tab" id="tabS" aria-selected="true" aria-controls="paneS">
+                場次申請 <span class="nav-count" id="countS"></span>
+              </button>
+            </li>
+            <li>
+              <button type="button" role="tab" id="tabH" aria-selected="false" aria-controls="paneH">
+                主持人申請 <span class="nav-count" id="countH"></span>
+              </button>
+            </li>
+          </ul>
+          <div id="paneS" role="tabpanel" aria-labelledby="tabS">
+            <div id="sessionApps"></div>
+          </div>
+          <div id="paneH" role="tabpanel" aria-labelledby="tabH" hidden>
+            <p class="small-note mb-3">
+              <i class="bi bi-info-circle" aria-hidden="true"></i> 玩家在個人資料申請成為主持人，選了你的店就會出現在這裡。
+            </p>
+            <div id="hostApps"></div>
+          </div>
+        </section>
+      </main>
+      <footer class="foot" id="siteFooter"></footer>
+    </div>
+    <script src="js/vendor/bootstrap.bundle.min.js"></script>
+    <script type="module" src="js/pages/store-pending.js"></script>
+  </body>
+</html>

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>一桌一會</title>
+    <meta name="theme-color" content="#070D1A" />
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Jost:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/dark-mystery.css" />
+    <link rel="stylesheet" href="css/app.css" />
+  </head>
+  <body data-nav="index.html">
+    <div class="d-flex flex-column min-vh-100">
+      <a class="skip-link" href="#main">跳至主要內容</a>
+      <header class="site-header" id="siteHeader"></header>
+      <main id="main" class="flex-grow-1" tabindex="-1">
+        <section class="hero">
+          <div class="container">
+            <div class="hero-grid">
+              <div>
+                <p class="hero-kicker">ONE TABLE, ONE ENCOUNTER</p>
+                <h1>找一張桌子，<br />聽一個故事。</h1>
+                <p class="hero-lead">主持人在合作店家開場次，你只要挑劇本、選時段、一次付清。人數不足時系統自動流團，款項原路全額退回。</p>
+                <div class="d-flex flex-wrap gap-2">
+                  <a class="btn btn-primary btn-lg" href="#list">看近期場次</a
+                  ><a class="btn btn-outline-light btn-lg" href="login.html" id="heroLogin">登入</a>
+                </div>
+                <ul class="hero-stats" id="heroStats"></ul>
+              </div>
+              <div class="hero-art" aria-hidden="true">
+                <svg viewBox="0 0 500 400">
+                  <defs>
+                    <radialGradient id="lamp" cx="50%" cy="40%" r="50%">
+                      <stop offset="0" stop-color="#E2C68F" stop-opacity=".55" />
+                      <stop offset="1" stop-color="#E2C68F" stop-opacity="0" />
+                    </radialGradient>
+                  </defs>
+                  <circle cx="250" cy="150" r="150" fill="url(#lamp)" />
+                  <path d="M250 40 V96" stroke="#A9B7CC" stroke-width="1.5" />
+                  <path d="M222 96 h56 l14 26 h-84 z" fill="#1A2B47" stroke="#E2C68F" stroke-width="1.6" />
+                  <ellipse cx="250" cy="300" rx="190" ry="54" fill="#0F1A2E" stroke="#6EA8FF" stroke-width="1.6" />
+                  <ellipse cx="250" cy="292" rx="190" ry="54" fill="#13284A" stroke="#6EA8FF" stroke-width="1.6" />
+                  <g fill="#070D1A" stroke="#6EA8FF" stroke-width="1.3" opacity=".95">
+                    <path d="M70 250 q14-40 32 0 z" />
+                    <path d="M128 222 q14-38 30 0 z" />
+                    <path d="M198 210 q14-36 30 0 z" />
+                    <path d="M272 210 q14-36 30 0 z" />
+                    <path d="M342 222 q14-38 30 0 z" />
+                    <path d="M398 250 q14-40 32 0 z" />
+                    <circle cx="86" cy="236" r="10" />
+                    <circle cx="143" cy="208" r="10" />
+                    <circle cx="213" cy="197" r="10" />
+                    <circle cx="287" cy="197" r="10" />
+                    <circle cx="357" cy="208" r="10" />
+                    <circle cx="414" cy="236" r="10" />
+                  </g>
+                  <g transform="translate(190 268) rotate(-8)">
+                    <rect width="74" height="46" rx="3" fill="#EEF3FA" opacity=".92" />
+                    <path d="M8 12 h50 M8 22 h40 M8 32 h46" stroke="#1A2B47" stroke-width="2" />
+                  </g>
+                  <g transform="translate(262 276) rotate(10)">
+                    <rect width="60" height="40" rx="3" fill="#EEF3FA" opacity=".8" />
+                    <path d="M8 12 h40 M8 22 h30" stroke="#1A2B47" stroke-width="2" />
+                  </g>
+                  <path d="M300 300 l26 -6 l4 4 l-26 6 z" fill="#E2C68F" />
+                  <circle cx="190" cy="318" r="5" fill="#FF7A85" opacity=".8" />
+                  <text x="250" y="384" text-anchor="middle" font-family="Cinzel,serif" font-size="15" letter-spacing="5" fill="#A9B7CC">
+                    ONE TABLE, ONE ENCOUNTER
+                  </text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="container" style="padding-block: 2.5rem 5rem" id="list">
+          <form class="filter-bar" role="search" id="filterForm">
+            <div>
+              <label class="form-label" for="fStore">店家</label
+              ><select id="fStore" class="form-select">
+                <option value="">全部店家</option>
+              </select>
+            </div>
+            <div class="datefield">
+              <label class="form-label" for="fDate">日期</label>
+              <div class="datefield-box">
+                <input
+                  id="fDate"
+                  class="form-control"
+                  type="text"
+                  inputmode="numeric"
+                  autocomplete="off"
+                  placeholder="YYYY/MM/DD"
+                  value=""
+                  data-date
+                  data-y-from="2026"
+                  data-y-to="2028"
+                  aria-haspopup="dialog"
+                  aria-controls="fDatePop"
+                /><button class="datefield-btn" type="button" data-date-btn aria-label="開啟日曆" tabindex="-1">
+                  <i class="bi bi-calendar3" aria-hidden="true"></i>
+                </button>
+              </div>
+              <div class="datepop" id="fDatePop" role="dialog" aria-label="選擇日期" hidden></div>
+            </div>
+            <div>
+              <label class="form-label" for="fScript">劇本</label
+              ><select id="fScript" class="form-select">
+                <option value="">全部劇本</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label" for="fHost">主持人</label
+              ><select id="fHost" class="form-select">
+                <option value="">全部主持人</option>
+              </select>
+            </div>
+            <div class="filter-actions">
+              <button class="btn btn-outline-light btn-filter" type="submit">
+                <i class="bi bi-funnel" aria-hidden="true"></i> 篩選
+              </button>
+              <button class="btn btn-outline-light btn-filter" type="reset">
+                <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> 清除
+              </button>
+            </div>
+          </form>
+          <div class="list-tools">
+            <h2 class="hand-title hand-title-plain">近期場次</h2>
+            <div class="chip-row" id="statusChips" role="group" aria-label="依狀態篩選"></div>
+          </div>
+          <ul class="s-grid" id="sessionList"></ul>
+          <div id="sessionEmpty" hidden></div>
+        </section>
+
+        <section class="band">
+          <div class="container">
+            <h2 class="hand-title hand-title-plain mb-4">三步驟上桌</h2>
+            <ol class="steps3">
+              <li>
+                <i class="bi bi-search" aria-hidden="true"></i>
+                <h3>挑場次</h3>
+                <p>依店家、日期、劇本或主持人篩選，看成團進度和剩餘名額。</p>
+              </li>
+              <li>
+                <i class="bi bi-people" aria-hidden="true"></i>
+                <h3>帶朋友一起報名</h3>
+                <p>報名人一次付清全部席位，同行朋友填帳號就好，15 分鐘內完成付款。</p>
+              </li>
+              <li>
+                <i class="bi bi-qr-code" aria-hidden="true"></i>
+                <h3>出示 QR Code 報到</h3>
+                <p>每位參加者都會收到自己的 QR Code，到店出示給店家掃碼。</p>
+              </li>
+            </ol>
+            <div class="cta-band mt-5">
+              <div>
+                <h2>你是主持人？</h2>
+                <p>挑合作店家的空包廂時段開場次，成團與退款都交給系統。</p>
+              </div>
+              <a class="btn btn-outline-light btn-lg" href="login.html?next=host-apply.html" id="hostCta">主持人登入開團</a>
+            </div>
+          </div>
+        </section>
+      </main>
+      <footer class="foot" id="siteFooter"></footer>
+    </div>
+    <script src="js/vendor/bootstrap.bundle.min.js"></script>
+    <script type="module" src="js/pages/index.js"></script>
+  </body>
+</html>

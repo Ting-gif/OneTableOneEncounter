@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>申請新場次｜一桌一會</title>
+    <meta name="theme-color" content="#070D1A" />
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Jost:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/dark-mystery.css" />
+    <link rel="stylesheet" href="css/app.css" />
+  </head>
+  <body data-nav="host-apply.html" data-roles="host">
+    <div class="d-flex flex-column min-vh-100">
+      <a class="skip-link" href="#main">跳至主要內容</a>
+      <header class="site-header" id="siteHeader"></header>
+      <main id="main" class="flex-grow-1" tabindex="-1">
+        <div class="page-top">
+          <div class="container">
+            <nav aria-label="目前位置">
+              <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="host-dashboard.html">我的場次</a></li>
+                <li class="breadcrumb-item active" aria-current="page">申請新場次</li>
+              </ol>
+            </nav>
+            <div class="page-top-row">
+              <div>
+                <h1>申請新場次</h1>
+                <p class="lead-sub">選店家、選時段、填資料都在同一頁。送出後由店家審核，通過才會公開招募。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <section class="container body-pad">
+          <div class="two-col">
+            <div class="stack" style="gap: 3rem">
+              <section>
+                <div class="d-flex align-items-baseline gap-3 mb-3">
+                  <span class="avatar" style="width: 2.25rem; height: 2.25rem; font-size: 1rem; border-color: var(--acc)">1</span>
+                  <div><h2 class="serif m-0" style="font-size: 1.375rem" data-label-for="stores">選店家</h2></div>
+                </div>
+                <div class="s-grid" id="stores"></div>
+              </section>
+              <section>
+                <div class="d-flex align-items-baseline gap-3 mb-3">
+                  <span class="avatar" style="width: 2.25rem; height: 2.25rem; font-size: 1rem; border-color: var(--acc)">2</span>
+                  <div>
+                    <h2 class="serif m-0" style="font-size: 1.375rem" data-label-for="rooms">選日期與空時段</h2>
+                    <p class="small-note m-0">已借出或審核中的時段不能選</p>
+                  </div>
+                </div>
+                <div class="apply-date mb-4">
+                  <div class="datefield">
+                    <label class="form-label" for="aDate">日期<span class="req">必填</span></label>
+                    <div class="datefield-box">
+                      <input
+                        id="aDate"
+                        class="form-control"
+                        type="text"
+                        inputmode="numeric"
+                        autocomplete="off"
+                        placeholder="YYYY/MM/DD"
+                        value=""
+                        data-date
+                        data-y-from="2026"
+                        data-y-to="2028"
+                        aria-haspopup="dialog"
+                        aria-controls="aDatePop"
+                      /><button class="datefield-btn" type="button" data-date-btn aria-label="開啟日曆" tabindex="-1">
+                        <i class="bi bi-calendar3" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                    <div class="datepop" id="aDatePop" role="dialog" aria-label="選擇日期" hidden></div>
+                    <div class="form-text">選好日期後，下面會列出這天各包廂的空時段。</div>
+                  </div>
+                </div>
+                <div id="rooms"></div>
+              </section>
+              <section>
+                <div class="d-flex align-items-baseline gap-3 mb-3">
+                  <span class="avatar" style="width: 2.25rem; height: 2.25rem; font-size: 1rem; border-color: var(--acc)">3</span>
+                  <div><h2 class="serif m-0" style="font-size: 1.375rem">填場次資料</h2></div>
+                </div>
+                <form class="panel" id="applyForm" novalidate>
+                  <div class="form-section">
+                    <label class="form-label" for="aScript">劇本<span class="req">必填</span></label>
+                    <select id="aScript" class="form-select"></select>
+                    <p class="small-note mt-2 mb-0"><i class="bi bi-info-circle" aria-hidden="true"></i> 找不到劇本？請聯絡平台新增。</p>
+                    <p class="form-label mb-2 mt-4">開團模式</p>
+                    <div class="opt-grid">
+                      <label class="opt"><input type="radio" name="mode" checked /><span>先付款先得</span></label
+                      ><label class="opt"
+                        ><input type="radio" name="mode" disabled /><span
+                          ><i class="bi bi-lock" aria-hidden="true"></i> 主持人挑人（之後開放）</span
+                        ></label
+                      >
+                    </div>
+                    <p class="small-note mt-2 mb-0">目前只開放先付款先得。</p>
+                  </div>
+                  <div class="form-section">
+                    <h2>人數與時間</h2>
+                    <p>成團截止時已付款人數未達最低人數，系統會自動流團並退款。</p>
+                    <div class="row g-3">
+                      <div class="col-sm-6">
+                        <label class="form-label" for="aMax">人數上限</label
+                        ><input id="aMax" class="form-control" type="number" min="1" />
+                      </div>
+                      <div class="col-sm-6">
+                        <label class="form-label" for="aMin">最低開團人數</label
+                        ><input id="aMin" class="form-control" type="number" min="1" />
+                      </div>
+                      <div class="col-md-6">
+                        <div class="datefield">
+                          <label class="form-label" for="aDlDate">成團截止日期</label>
+                          <div class="datefield-box">
+                            <input
+                              id="aDlDate"
+                              class="form-control"
+                              type="text"
+                              inputmode="numeric"
+                              autocomplete="off"
+                              placeholder="YYYY/MM/DD"
+                              value=""
+                              data-date
+                              data-y-from="2026"
+                              data-y-to="2028"
+                              aria-haspopup="dialog"
+                              aria-controls="aDlDatePop"
+                            /><button class="datefield-btn" type="button" data-date-btn aria-label="開啟日曆" tabindex="-1">
+                              <i class="bi bi-calendar3" aria-hidden="true"></i>
+                            </button>
+                          </div>
+                          <div class="datepop" id="aDlDatePop" role="dialog" aria-label="選擇日期" hidden></div>
+                          <div class="form-text">最晚到開場時間</div>
+                        </div>
+                      </div>
+                      <div class="col-md-6">
+                        <label class="form-label" for="aDlTime">成團截止時間</label
+                        ><select id="aDlTime" class="form-select"></select>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="form-section">
+                    <h2>價格</h2>
+                    <p>每人價格＝店家場地費＋你的主持費，系統自動計算並在送出時存下來。</p>
+                    <div class="row g-3 align-items-end">
+                      <div class="col-md-4">
+                        <p class="form-label mb-2">場地費（店家設定）</p>
+                        <p class="fixed-value" id="aVenue"></p>
+                      </div>
+                      <div class="col-md-4">
+                        <label class="form-label" for="aFee">主持費</label
+                        ><input id="aFee" class="form-control" type="number" min="0" step="10" />
+                      </div>
+                      <div class="col-md-4">
+                        <p class="form-label mb-1">每人價格</p>
+                        <p class="price m-0" style="font-size: 1.75rem" id="aPrice"></p>
+                      </div>
+                    </div>
+                  </div>
+                  <div id="formError"></div>
+                  <div class="form-actions"><button class="btn btn-primary btn-lg" type="submit">送出申請</button></div>
+                </form>
+              </section>
+            </div>
+            <aside class="sticky-side stack">
+              <div class="panel">
+                <h2 class="panel-title"><i class="bi bi-check2-square" aria-hidden="true"></i>你的選擇</h2>
+                <dl class="dl">
+                  <div>
+                    <dt>店家</dt>
+                    <dd id="sumStore"></dd>
+                  </div>
+                  <div>
+                    <dt>時段</dt>
+                    <dd id="sumSlot"></dd>
+                  </div>
+                  <div>
+                    <dt>每人價格</dt>
+                    <dd class="price" id="sumPrice"></dd>
+                  </div>
+                </dl>
+              </div>
+              <div class="note">
+                <i class="bi bi-arrow-repeat" aria-hidden="true"></i>
+                <p>
+                  送出後回到「我的場次」，狀態是
+                  <span class="sb sb-wait"><i class="bi bi-hourglass-split" aria-hidden="true"></i>待店家確認</span>。店家同意後改為
+                  <span class="sb sb-recruit"><i class="bi bi-hourglass-split" aria-hidden="true"></i>招募中</span>，拒絕則時段釋放。
+                </p>
+              </div>
+            </aside>
+          </div>
+        </section>
+      </main>
+      <footer class="foot" id="siteFooter"></footer>
+    </div>
+    <script src="js/vendor/bootstrap.bundle.min.js"></script>
+    <script type="module" src="js/pages/host-apply.js"></script>
+  </body>
+</html>

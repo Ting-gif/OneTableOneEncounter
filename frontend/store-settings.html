@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>包廂時段設定｜一桌一會</title>
+    <meta name="theme-color" content="#070D1A" />
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Jost:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/dark-mystery.css" />
+    <link rel="stylesheet" href="css/app.css" />
+  </head>
+  <body data-nav="store-settings.html" data-roles="store">
+    <div class="d-flex flex-column min-vh-100">
+      <a class="skip-link" href="#main">跳至主要內容</a>
+      <header class="site-header" id="siteHeader"></header>
+      <main id="main" class="flex-grow-1" tabindex="-1">
+        <div class="page-top">
+          <div class="container">
+            <nav aria-label="目前位置">
+              <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="store-dashboard.html">店家首頁</a></li>
+                <li class="breadcrumb-item active" aria-current="page">店家・包廂・時段設定</li>
+              </ol>
+            </nav>
+            <div class="page-top-row">
+              <div>
+                <h1>店家・包廂・時段設定</h1>
+                <p class="lead-sub">主持人只能挑這裡設定好的時段開場次。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <section class="container body-pad">
+          <div class="stack">
+            <form class="panel" id="storeForm">
+              <h2 class="panel-title"><i class="bi bi-shop" aria-hidden="true"></i>店家資料</h2>
+              <div class="row g-3">
+                <div class="col-md-4"><label class="form-label" for="sName">店名</label><input id="sName" class="form-control" /></div>
+                <div class="col-md-5"><label class="form-label" for="sAddr">地址</label><input id="sAddr" class="form-control" /></div>
+                <div class="col-md-3"><label class="form-label" for="sTel">電話</label><input id="sTel" class="form-control" type="tel" /></div>
+              </div>
+              <div class="form-actions mt-3"><button class="btn btn-primary" type="submit">儲存店家資料</button></div>
+            </form>
+            <!-- 包廂列表和新增包廂的表單，一次只顯示一個 -->
+            <div class="panel" id="roomPanel">
+              <div id="roomView">
+                <div class="d-flex flex-wrap justify-content-between gap-2 mb-3">
+                  <h2 class="panel-title m-0"><i class="bi bi-door-open" aria-hidden="true"></i>包廂與固定時段</h2>
+                  <button class="btn btn-outline-light btn-filter btn-sm" type="button" id="addRoom">
+                    <i class="bi bi-plus-lg" aria-hidden="true"></i> 新增包廂
+                  </button>
+                </div>
+                <div class="accordion faq-list room-list" id="rooms"></div>
+              </div>
+
+              <form id="roomForm" novalidate hidden>
+                <button class="btn btn-text btn-sm mb-2" type="button" data-back><i class="bi bi-chevron-left" aria-hidden="true"></i> 返回列表</button>
+                <h2 class="panel-title"><i class="bi bi-door-open" aria-hidden="true"></i>新增包廂</h2>
+                <div class="row g-3">
+                  <div class="col-sm-6">
+                    <label class="form-label" for="rName">包廂名稱</label><input id="rName" class="form-control" placeholder="例如：古典書房" />
+                  </div>
+                  <div class="col-sm-6">
+                    <label class="form-label" for="rCapacity">可坐人數</label
+                    ><input id="rCapacity" class="form-control" type="number" min="1" placeholder="例如：6" />
+                  </div>
+                </div>
+                <p class="form-label mt-4 mb-1">提供的時段</p>
+                <p class="small-note mb-3">一段就是一整場，例如下午場 13:00–18:00，每天都開放。</p>
+                <div id="newSlots"></div>
+                <button class="btn btn-text btn-sm" type="button" id="moreSlot"><i class="bi bi-plus-lg" aria-hidden="true"></i> 再加一段</button>
+                <div class="form-actions mt-3">
+                  <button class="btn btn-primary" type="submit">儲存包廂</button>
+                  <button class="btn btn-outline-light btn-filter" type="button" data-back>取消</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
+      <footer class="foot" id="siteFooter"></footer>
+    </div>
+    <script src="js/vendor/bootstrap.bundle.min.js"></script>
+    <script type="module" src="js/pages/store-settings.js"></script>
+  </body>
+</html>

@@ -1,0 +1,60 @@
+/* 深色神祕風覆寫：放在 style.css 之後載入 */
+body {
+  background-color: #070D1A;
+  background-image:
+    radial-gradient(1200px 600px at 85% -10%, rgba(110, 168, 255, 0.10), transparent 60%),
+    radial-gradient(900px 500px at -10% 20%, rgba(42, 98, 201, 0.08), transparent 60%);
+  background-repeat: no-repeat;
+}
+/* 暖色照片壓暗、降飽和，偏冷調 */
+main img[src$=".jpg"] {
+  filter: saturate(0.4) brightness(0.8) contrast(1.1);
+}
+/* 主按鈕：微光暈 */
+.btn-primary {
+  box-shadow: 0 0 0 1px rgba(110, 168, 255, 0.35), 0 8px 28px rgba(110, 168, 255, 0.22);
+}
+.btn-primary:hover, .btn-primary:focus-visible {
+  box-shadow: 0 0 0 1px rgba(110, 168, 255, 0.6), 0 10px 36px rgba(110, 168, 255, 0.35);
+}
+/* 標題：Jost＋思源黑體，稍微拉開字距 */
+h1, .h1, h2, .h2 {
+  letter-spacing: 0.04em;
+}
+
+/* 60-30-10：金色只給最重要的按鈕和價格 */
+.btn-primary{--bs-btn-bg:#E2C68F;--bs-btn-border-color:#E2C68F;--bs-btn-color:#03060D;--bs-btn-hover-bg:#EEDAB0;--bs-btn-hover-border-color:#EEDAB0;--bs-btn-hover-color:#03060D;--bs-btn-active-bg:#EEDAB0;--bs-btn-active-border-color:#EEDAB0;--bs-btn-active-color:#03060D;--bs-btn-disabled-bg:#E2C68F;--bs-btn-disabled-border-color:#E2C68F;--bs-btn-disabled-color:#03060D;box-shadow:0 8px 28px rgba(226,198,143,.22)}
+.btn-primary:hover,.btn-primary:focus-visible{box-shadow:0 10px 36px rgba(226,198,143,.35)}
+.price{color:#E2C68F}
+body{background-image:radial-gradient(1200px 600px at 85% -10%, rgba(110, 168, 255,.14), transparent 60%),radial-gradient(900px 500px at -10% 20%, rgba(110, 168, 255,.08), transparent 60%)}
+/* 外框平常低調，滑鼠移上去才亮 */
+.ticket-type{transition:border-color .25s ease, box-shadow .25s ease, background-color .25s ease}
+.ticket-type:not(.is-sold-out):hover,.ticket-type:not(.is-sold-out):focus-within{border-color:#6EA8FF;box-shadow:inset 0 0 0 2.5px #6EA8FF, 0 0 28px rgba(110, 168, 255,.28)}
+.tag-card,.venue-card,.accordion-item,.organizer-past img{transition:border-color .25s ease, box-shadow .25s ease}
+.tag-card:hover,.venue-card:hover,.accordion-item:hover{border-color:#6EA8FF!important;box-shadow:0 0 0 1px rgba(110, 168, 255,.5), 0 0 24px rgba(110, 168, 255,.15)}
+:root{--st-acc:#6EA8FF;--st-ok:#5FD4A4;--st-warn:#F5A35C;--st-bad:#FF7A85;--st-card:#0F1A2E;--st-line:#22314D;--st-text:#EEF3FA;--st-sub:#A9B7CC;--st-ink:#03060D}
+/* 場次狀態卡 */
+.st-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.25rem}
+.st-card{--c:var(--st-acc);position:relative;display:flex;flex-direction:column;gap:.5rem;padding:1.25rem 1.25rem 1.25rem 1.5rem;border-radius:.875rem;
+  background:linear-gradient(100deg,color-mix(in srgb,var(--c) 16%,transparent),var(--st-card) 45%);border:1px solid var(--st-line);
+  box-shadow:inset 4px 0 0 var(--c);transition:box-shadow .25s ease,border-color .25s ease,transform .25s ease;outline:none}
+.st-card:hover,.st-card:focus-visible{border-color:var(--c);box-shadow:inset 4px 0 0 var(--c),inset 0 0 0 2.5px var(--c),0 0 28px color-mix(in srgb,var(--c) 30%,transparent)}
+.st-recruit{--c:var(--st-acc)}.st-done{--c:var(--st-ok)}.st-pay{--c:var(--st-warn)}.st-cancel{--c:var(--st-bad)}
+.st-card h3{margin:.25rem 0 0;font-size:1.125rem;font-weight:700;color:var(--st-text)}
+.st-meta,.st-note{margin:0;font-size:.875rem;color:var(--st-sub)}.st-meta .bi,.st-alert .bi{margin-right:.375rem}
+.st-badge{align-self:flex-start;display:inline-flex;align-items:center;gap:.375rem;padding:.125rem .75rem;border-radius:999px;font-size:.8125rem;font-weight:700;background:var(--c);color:var(--st-ink)}
+.st-pay .st-badge{background:transparent;color:var(--c);box-shadow:inset 0 0 0 1.5px var(--c)}
+.st-progress span{font-size:.8125rem;color:var(--st-sub)}.st-bar{height:6px;border-radius:6px;background:var(--st-line);margin-top:.25rem}
+.st-bar i{display:block;height:100%;border-radius:6px;background:var(--c)}
+.st-alert{margin:0;font-size:.875rem;color:var(--c)}
+.st-row{margin:auto 0 0;padding-top:.5rem;display:flex;align-items:center;justify-content:space-between;gap:.75rem}
+.st-row .price{font-size:1.25rem;font-weight:700}
+.st-paybtn{--bs-btn-color:var(--st-warn);--bs-btn-border-color:var(--st-warn);--bs-btn-hover-bg:var(--st-warn);--bs-btn-hover-border-color:var(--st-warn);--bs-btn-hover-color:var(--st-ink)}
+.st-cancel{background:var(--st-card);opacity:.78}.st-cancel:hover,.st-cancel:focus-visible{opacity:1}
+
+/* 字體：標題 Cinzel＋思源宋體，數字 Cinzel，內文維持思源黑體 */
+h1,.h1,h2,.h2,.display-1,.display-2,.display-3,.font-hand,.cloth-label,.org-badge,.site-footer-title,.seat-stage,.scene-card-title,.guarantee-label{font-family:"Cinzel","Noto Serif TC",serif;font-weight:600;letter-spacing:.03em}
+h1,.h1{font-weight:700}
+.num,.slab,.price,.date-flag,.countdown b,.countdown strong,.countdown-box,.qty-value,.seat-zone,.seat-row-label,.org-stats-num,.filter-chip-count{font-family:"Cinzel","Noto Sans TC",serif;font-weight:700;letter-spacing:.02em}
+.site-brand-name{font-family:"Noto Serif TC",serif;font-weight:700;letter-spacing:.12em}
+.site-brand-sub{font-family:"Cinzel",serif;font-weight:500;font-size:.72rem;letter-spacing:.08em;white-space:nowrap}

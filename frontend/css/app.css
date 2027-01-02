@@ -1,0 +1,478 @@
+/* ============================================================
+   一桌一會：劇本殺場次平台｜全站頁面共用的補充樣式
+   放在 style.css、dark-mystery.css 之後載入
+   60-30-10：深藍底（60）＋藍色面板與線條（30）＋金色只給主要按鈕和價格（10）
+   外框平常低調，滑鼠移上去才變亮；卡片 hover 時邊框由細變粗
+   ============================================================ */
+:root{--ink:#EEF3FA;--sub:#A9B7CC;--line:#22314D;--card:#0F1A2E;--card2:#142238;--acc:#6EA8FF;--gold:#E2C68F;--ok:#5FD4A4;--warn:#F5A35C;--bad:#FF7A85;--muted:#7D8BA3;--deep:#03060D}
+body{font-size:1rem}
+h1,.h1{font-size:clamp(2rem,4.2vw,3.25rem);line-height:1.12}
+h2,.h2{font-size:clamp(1.5rem,2.6vw,2rem);line-height:1.2}
+.serif{font-family:"Noto Serif TC",serif;font-weight:700}
+.en{font-family:"Cinzel",serif;letter-spacing:.06em}
+.text-sub{color:var(--sub)}
+.small-note{font-size:.875rem;color:var(--sub)}
+a{color:var(--acc)}
+.site-brand-name{font-size:1.25rem}
+
+.site-nav .nav-link .bi{font-size:1.125rem;color:var(--acc)}
+.nav-count{display:inline-grid;place-items:center;min-width:1.25rem;height:1.25rem;padding:0 .3rem;border-radius:999px;background:var(--acc);color:var(--deep);font-size:.75rem;font-weight:700}
+
+/* 頁面標題區 */
+.page-top{padding-block:3.5rem 1.75rem;border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(110,168,255,.07),transparent)}
+.page-top .breadcrumb{margin-bottom:.75rem;font-size:.875rem}
+.page-top h1{margin:0}
+.page-top p.lead-sub{margin:.75rem 0 0;color:var(--sub);max-width:46rem}
+.page-top-row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1rem}
+.body-pad{padding-block:2.5rem 5rem}
+
+/* 卡片：平常細框，hover／focus 變粗並微亮 */
+.panel{position:relative;padding:1.5rem;border:1px solid var(--line);border-radius:.875rem;background:var(--card);transition:box-shadow .25s ease,border-color .25s ease}
+@media(min-width:768px){.panel{padding:1.75rem}}
+.panel-title{display:flex;align-items:center;gap:.5rem;margin:0 0 1rem;font-family:"Noto Serif TC",serif;font-size:1.25rem;font-weight:700}
+.panel-title .bi{color:var(--acc)}
+.hov{transition:box-shadow .25s ease,border-color .25s ease,transform .25s ease}
+.hov:hover,.hov:focus-within{border-color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc),0 0 26px rgba(110,168,255,.18)}
+a.hov{display:block;color:inherit;text-decoration:none}
+a.hov:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+
+/* 狀態徽章：圖示＋文字，不只靠顏色 */
+.sb{--c:var(--acc);display:inline-flex;align-items:center;gap:.375rem;padding:.1875rem .75rem;border-radius:999px;font-size:.8125rem;font-weight:700;line-height:1.5;white-space:nowrap;background:var(--c);color:var(--deep)}
+.sb .bi{font-size:.95em}
+.sb-recruit{--c:var(--acc)}
+.sb-formed{--c:var(--ok)}
+.sb-full{--c:#C3CEDF}
+.sb-closed{--c:var(--muted);background:transparent;color:var(--sub);box-shadow:inset 0 0 0 1.5px var(--muted)}
+.sb-pay{--c:var(--warn);background:transparent;color:var(--warn);box-shadow:inset 0 0 0 1.5px var(--warn)}
+.sb-paid{--c:var(--ok);background:transparent;color:var(--ok);box-shadow:inset 0 0 0 1.5px var(--ok)}
+.sb-cancel{--c:var(--bad);background:rgba(255,122,133,.14);color:var(--bad);opacity:.7}
+.sb-expired,.sb-refund,.sb-reject{--c:var(--muted);background:rgba(125,139,163,.14);color:var(--sub);opacity:.75}
+.sb-wait{--c:var(--warn);background:transparent;color:var(--warn);box-shadow:inset 0 0 0 1.5px var(--warn)}
+.sb-pending{background:transparent;color:var(--sub);box-shadow:inset 0 0 0 1.5px var(--line)}
+.sb-checked{--c:var(--ok)}
+.is-faded{opacity:.62}
+
+/* 首頁主視覺 */
+.hero{position:relative;overflow:hidden;padding-block:3.5rem 3rem;border-bottom:1px solid var(--line)}
+@media(min-width:992px){.hero{padding-block:5rem 4rem}}
+.hero-grid{display:grid;gap:2.5rem;align-items:center}
+@media(min-width:992px){.hero-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}}
+.hero-kicker{margin:0 0 1rem;color:var(--acc);font:600 .9375rem/1.4 "Cinzel",serif;letter-spacing:.18em}
+.hero h1{font-size:clamp(2.25rem,5.4vw,3.5rem);margin:0 0 1rem}
+.hero-lead{max-width:34rem;color:var(--sub);font-size:1.0625rem;margin:0 0 1.75rem}
+.hero-art{position:relative;aspect-ratio:5/4;border-radius:1.25rem;border:1px solid var(--line);background:radial-gradient(circle at 50% 42%,rgba(110,168,255,.22),transparent 58%),linear-gradient(160deg,#122340,#070D1A 70%);overflow:hidden}
+.hero-art svg{position:absolute;inset:0;width:100%;height:100%}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.75rem;margin:2rem 0 0;padding:0;list-style:none}
+.hero-stats b{display:block;font:700 1.75rem/1.1 "Cinzel",serif;color:var(--ink)}
+.hero-stats span{font-size:.8125rem;color:var(--sub)}
+
+/* 篩選列 */
+.filter-bar{display:grid;gap:.75rem;padding:1rem;border:1px solid var(--line);border-radius:.875rem;background:var(--card)}
+@media(min-width:768px){.filter-bar{grid-template-columns:repeat(4,minmax(0,1fr)) auto;align-items:end}}
+.filter-actions{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.filter-actions .btn{white-space:nowrap}
+@media(min-width:768px) and (max-width:991.98px){.filter-bar{grid-template-columns:repeat(4,minmax(0,1fr))}.filter-actions{grid-column:1/-1;justify-self:end}}
+.filter-bar .form-label{font-size:.8125rem;color:var(--sub);margin-bottom:.25rem}
+.chip-row{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{display:inline-flex;align-items:center;gap:.375rem;min-height:2.5rem;padding:.25rem 1rem;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);font-size:.875rem;font-weight:500;cursor:pointer;transition:border-color .2s,box-shadow .2s,background-color .2s}
+.chip:hover{border-color:var(--acc)}
+.chip[aria-pressed=true]{border-color:var(--acc);background:#1A2B47;box-shadow:inset 0 0 0 1px var(--acc);font-weight:700}
+.chip:disabled{opacity:.45;cursor:not-allowed}
+.list-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin:2.5rem 0 1.25rem}
+.list-tools h2{margin:0}
+
+/* 場次卡片 */
+.s-grid{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));margin:0;padding:0;list-style:none}
+.scard{display:flex;flex-direction:column;height:100%;border:1px solid var(--line);border-radius:1rem;background:var(--card);overflow:hidden;color:var(--ink);text-decoration:none;transition:box-shadow .25s ease,border-color .25s ease}
+.scard:hover,.scard:focus-visible{color:var(--ink);border-color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc),0 0 28px rgba(110,168,255,.2);outline:none}
+.scard.is-faded:hover{opacity:.9}
+.cover{position:relative;display:grid;place-items:center;aspect-ratio:16/8;padding:1rem;background:radial-gradient(circle at 70% 30%,color-mix(in srgb,var(--tone,#6EA8FF) 34%,transparent),transparent 62%),linear-gradient(150deg,#13284A,#081022);border-bottom:1px solid var(--line);text-align:center}
+.cover-title{margin:0;font:700 clamp(1.375rem,2.4vw,1.625rem)/1.2 "Noto Serif TC",serif;letter-spacing:.12em;color:var(--ink);text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.cover-en{display:block;margin-top:.375rem;font:500 .75rem/1 "Cinzel",serif;letter-spacing:.2em;color:var(--sub)}
+.cover .bi-cover{position:absolute;right:1rem;bottom:.75rem;font-size:2.25rem;color:var(--tone,#6EA8FF);opacity:.35}
+.cover .sb{position:absolute;left:.875rem;top:.875rem}
+.scard-body{display:flex;flex-direction:column;gap:.5rem;padding:1.125rem 1.25rem 1.25rem;flex:1}
+.scard-meta{margin:0;padding:0;list-style:none;font-size:.875rem;color:var(--sub)}
+.scard-meta li{display:flex;gap:.5rem;align-items:baseline}
+.scard-meta .bi{color:var(--acc)}
+.scard-foot{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-top:auto;padding-top:.75rem;border-top:1px dashed var(--line)}
+.scard-foot .price{font-size:1.25rem}
+.seats{font-size:.8125rem;color:var(--sub)}
+.seats b{color:var(--ink)}
+
+/* 進度條 */
+.meter{height:.5rem;border-radius:999px;background:#1A2740;overflow:hidden}
+.meter i{display:block;height:100%;border-radius:inherit;background:var(--acc)}
+.meter.ok i{background:var(--ok)}
+.meter-head{display:flex;justify-content:space-between;gap:.75rem;font-size:.8125rem;color:var(--sub);margin-bottom:.375rem}
+.meter-head b{color:var(--ink)}
+
+/* 三步驟 */
+.steps3{display:grid;gap:1.25rem;margin:0;padding:0;list-style:none;counter-reset:s}
+@media(min-width:768px){.steps3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.steps3 li{padding:1.5rem;border:1px solid var(--line);border-radius:.875rem;background:var(--card)}
+.steps3 .bi{display:inline-grid;place-items:center;width:3rem;height:3rem;border-radius:50%;background:#1A2B47;color:var(--acc);font-size:1.375rem;margin-bottom:.75rem}
+.steps3 h3{font:700 1.125rem/1.4 "Noto Serif TC",serif;margin:0 0 .375rem}
+.steps3 p{margin:0;color:var(--sub);font-size:.9375rem}
+.band{padding-block:4rem;border-top:1px solid var(--line);background:#0A1324}
+.cta-band{display:grid;gap:1.5rem;align-items:center;padding:2rem;border:1px solid var(--line);border-radius:1.25rem;background:linear-gradient(120deg,#13284A,#0B1528)}
+@media(min-width:768px){.cta-band{grid-template-columns:minmax(0,1fr) auto;padding:2.5rem 3rem}}
+.cta-band h2{margin:0 0 .5rem}
+.cta-band p{margin:0;color:var(--sub)}
+
+/* 兩欄版面 */
+.two-col{display:grid;gap:2rem}
+@media(min-width:992px){.two-col{grid-template-columns:minmax(0,1fr) 380px;gap:2.5rem;align-items:start}.sticky-side{position:sticky;top:7.5rem}}
+.two-col-even{display:grid;gap:1.5rem}
+@media(min-width:992px){.two-col-even{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stack{display:grid;gap:1.5rem}
+
+/* 資訊列表 */
+.dl{display:grid;gap:0;margin:0}
+.dl>div{display:grid;grid-template-columns:7rem minmax(0,1fr);gap:1rem;padding:.75rem 0;border-bottom:1px dashed var(--line)}
+.dl>div:last-child{border-bottom:0}
+.dl dt{font-weight:500;color:var(--sub);display:flex;gap:.5rem;align-items:baseline}
+.dl dt .bi{color:var(--acc)}
+.dl dd{margin:0}
+
+/* 購買側欄 */
+.buy{padding:1.5rem;border:1px solid var(--line);border-radius:1rem;background:var(--card)}
+.buy-price{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin:1rem 0 1.25rem}
+.buy-price .price{font-size:2rem}
+.buy .btn-lg{min-height:3.25rem}
+.deadline{display:flex;gap:.5rem;align-items:center;margin:1rem 0;padding:.75rem 1rem;border-radius:.75rem;background:#142238;font-size:.875rem}
+.deadline .bi{color:var(--acc)}
+.deadline b{font-family:"Cinzel",serif}
+
+/* 提醒框 */
+.note{display:flex;gap:.75rem;align-items:flex-start;padding:1rem 1.125rem;border:1px solid var(--line);border-radius:.75rem;background:#0B1528;font-size:.9375rem}
+.note .bi{flex:none;margin-top:.15rem;color:var(--acc);font-size:1.125rem}
+.note p{margin:0}
+.note-warn{border-color:rgba(245,163,92,.45)}.note-warn .bi{color:var(--warn)}
+.note-ok{border-color:rgba(95,212,164,.45)}.note-ok .bi{color:var(--ok)}
+.note-bad{border-color:rgba(255,122,133,.45)}.note-bad .bi{color:var(--bad)}
+
+/* 主持人頭像 */
+.avatar{display:inline-grid;place-items:center;flex:none;width:3.5rem;height:3.5rem;border-radius:50%;border:1.5px solid var(--gold);background:radial-gradient(circle at 35% 30%,#1F3A66,#0B1528);font:700 1.25rem/1 "Noto Serif TC",serif;color:var(--ink)}
+.avatar-lg{width:6rem;height:6rem;font-size:2.25rem}
+.person{display:flex;gap:1rem;align-items:center}
+.person h3{margin:0;font:700 1.125rem/1.3 "Noto Serif TC",serif}
+.person p{margin:0;font-size:.875rem;color:var(--sub)}
+.stat-row{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));margin:0;padding:0;list-style:none}
+.stat{padding:1.125rem 1.25rem;border:1px solid var(--line);border-radius:.875rem;background:var(--card)}
+.stat b{display:block;font:700 2rem/1.1 "Cinzel",serif;color:var(--ink)}
+.stat span{font-size:.8125rem;color:var(--sub)}
+.stat .bi{float:right;color:var(--acc);font-size:1.25rem}
+
+/* 表單 */
+.form-section+.form-section{margin-top:2rem;padding-top:2rem;border-top:1px dashed var(--line)}
+.form-section h2{font-size:1.25rem;margin:0 0 .25rem}
+.form-section>p{color:var(--sub);font-size:.875rem;margin:0 0 1.25rem}
+.form-control,.form-select{min-height:2.875rem;font-size:1rem}
+.form-label{font-weight:500}
+.req{color:var(--warn);margin-left:.25rem;font-size:.8125rem}
+.opt-grid{display:flex;flex-wrap:wrap;gap:.5rem}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt span{display:inline-flex;align-items:center;gap:.375rem;min-height:2.5rem;padding:.375rem 1rem;border:1px solid var(--line);border-radius:999px;cursor:pointer;font-size:.9375rem;transition:border-color .2s,box-shadow .2s}
+.opt span:hover{border-color:var(--acc)}
+.opt input:checked+span{border-color:var(--acc);background:#1A2B47;box-shadow:inset 0 0 0 1px var(--acc);font-weight:700}
+.opt input:checked+span::before{content:"\F26E";font-family:bootstrap-icons;color:var(--acc)}
+.opt input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+.opt input:disabled+span{opacity:.45;cursor:not-allowed}
+.form-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+.counter{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.counter button{width:2.75rem;height:2.75rem;border:0;background:transparent;color:var(--ink);font-size:1.125rem}
+.counter button:hover{background:#1A2B47}
+.counter button:disabled{opacity:.35}
+.counter output{min-width:2.5rem;text-align:center;font:700 1.25rem/1 "Cinzel",serif}
+.check-list{margin:0;padding:0;list-style:none;display:grid;gap:.5rem}
+.check-list li{display:flex;gap:.625rem;align-items:center;font-size:.9375rem}
+.check-list .bi-check-circle-fill{color:var(--ok)}
+.check-list .bi-x-circle-fill{color:var(--bad)}
+
+/* 步驟列 */
+.stepper{display:flex;gap:.5rem;margin:0;padding:0;list-style:none;counter-reset:st}
+.stepper li{flex:1;display:flex;align-items:center;gap:.5rem;padding:.625rem .75rem;border-bottom:2px solid var(--line);color:var(--sub);font-size:.875rem;counter-increment:st}
+.stepper li::before{content:counter(st);display:inline-grid;place-items:center;flex:none;width:1.75rem;height:1.75rem;border-radius:50%;border:1.5px solid var(--line);font:700 .8125rem/1 "Cinzel",serif}
+.stepper li.done{color:var(--ink);border-color:var(--ok)}
+.stepper li.done::before{content:"\F26E";font-family:bootstrap-icons;border-color:var(--ok);color:var(--ok)}
+.stepper li.now{color:var(--ink);font-weight:700;border-color:var(--acc)}
+.stepper li.now::before{background:var(--acc);border-color:var(--acc);color:var(--deep)}
+
+/* 摘要卡 */
+.sum-row{display:flex;justify-content:space-between;gap:1rem;padding:.5rem 0;font-size:.9375rem}
+.sum-row span:first-child{color:var(--sub)}
+.sum-total{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-top:.75rem;padding-top:1rem;border-top:1px solid var(--line)}
+.sum-total .price{font-size:1.75rem}
+.mini-cover{display:flex;gap:1rem;align-items:center;margin-bottom:1rem}
+.mini-cover .cover{flex:none;width:6rem;aspect-ratio:1;border-radius:.75rem;border:1px solid var(--line);padding:.375rem}
+.mini-cover .cover-title{font-size:.9375rem;letter-spacing:.06em}
+.mini-cover h3{margin:0 0 .25rem;font:700 1.125rem/1.3 "Noto Serif TC",serif}
+.mini-cover p{margin:0;font-size:.8125rem;color:var(--sub)}
+
+/* 倒數 */
+.timer{display:flex;align-items:center;justify-content:center;gap:.75rem;padding:1.25rem;border:1px solid rgba(245,163,92,.45);border-radius:1rem;background:rgba(245,163,92,.06);text-align:center}
+.timer b{font:700 2.5rem/1 "Cinzel",serif;color:var(--warn);font-variant-numeric:tabular-nums}
+.timer span{font-size:.875rem;color:var(--sub)}
+
+/* 結果頁 */
+.result{max-width:40rem;margin:0 auto;text-align:center}
+.result-icon{display:inline-grid;place-items:center;width:5.5rem;height:5.5rem;border-radius:50%;background:rgba(95,212,164,.12);border:1.5px solid var(--ok);color:var(--ok);font-size:2.75rem;margin-bottom:1.5rem}
+.mail-list{margin:1.5rem 0;padding:0;list-style:none;text-align:left}
+.mail-list li{display:flex;align-items:center;gap:.75rem;padding:.875rem 1rem;border:1px solid var(--line);border-radius:.75rem;background:var(--card)}
+.mail-list li+li{margin-top:.5rem}
+.mail-list .bi{color:var(--ok)}
+.mail-list .ms-auto{margin-left:auto;font-size:.8125rem;color:var(--sub)}
+
+/* 訂單列表 */
+.order{display:grid;gap:1rem;padding:1.25rem;border:1px solid var(--line);border-radius:1rem;background:var(--card);transition:box-shadow .25s,border-color .25s}
+.order:hover{border-color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}
+@media(min-width:768px){.order{grid-template-columns:6rem minmax(0,1fr) auto;align-items:center}}
+.order .cover{aspect-ratio:1;border-radius:.75rem;border:1px solid var(--line);padding:.375rem}
+.order .cover-title{font-size:.9375rem;letter-spacing:.06em}
+.order h3{margin:0 0 .375rem;font:700 1.125rem/1.3 "Noto Serif TC",serif}
+.order-meta{margin:0;font-size:.875rem;color:var(--sub)}
+.order-badges{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.625rem;align-items:center}
+.order-badges .lbl{font-size:.75rem;color:var(--sub)}
+.order-act{display:flex;flex-direction:column;gap:.5rem;align-items:stretch;min-width:9rem}
+.order-act .price{text-align:right;font-size:1.125rem}
+.order.is-faded:hover{opacity:.9}
+.tabs{display:flex;gap:.25rem;margin:0 0 1.5rem;padding:0;list-style:none;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button,.tabs a{min-height:2.75rem;padding:.5rem 1rem;border:0;border-bottom:2px solid transparent;background:none;color:var(--sub);font-weight:500;text-decoration:none;white-space:nowrap}
+.tabs [aria-selected=true]{color:var(--ink);border-color:var(--acc);font-weight:700}
+
+/* 票券 */
+.ticket{display:grid;border:1px solid var(--line);border-radius:1.25rem;background:var(--card);overflow:hidden;transition:box-shadow .25s,border-color .25s}
+.ticket:hover{border-color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}
+@media(min-width:768px){.ticket{grid-template-columns:minmax(0,1fr) 280px}}
+.ticket-main{padding:1.75rem}
+.ticket-main h2{font:700 1.75rem/1.25 "Noto Serif TC",serif;margin:.75rem 0 1rem;letter-spacing:.08em}
+.ticket-qr{display:grid;place-items:center;gap:.75rem;padding:1.75rem;border-top:2px dashed var(--line);background:#0B1528;text-align:center}
+@media(min-width:768px){.ticket-qr{border-top:0;border-left:2px dashed var(--line)}}
+.qr{width:180px;height:180px;padding:12px;border-radius:.75rem;background:#EEF3FA}
+.qr svg{display:block;width:100%;height:100%}
+.ticket-no{font:600 .8125rem/1 "Cinzel",serif;letter-spacing:.12em;color:var(--sub)}
+.ticket.is-faded .qr{filter:grayscale(1) opacity(.5)}
+
+/* 表格 */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:.875rem}
+.tbl{width:100%;border-collapse:collapse;font-size:.9375rem}
+.tbl th{padding:.75rem 1rem;text-align:left;font-size:.8125rem;font-weight:500;color:var(--sub);background:#0B1528;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:.875rem 1rem;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl tbody tr{transition:background-color .2s}
+.tbl tbody tr:hover{background:#13213A}
+.tbl a.rowlink{color:var(--ink);font-weight:700;text-decoration:none}
+.tbl a.rowlink:hover{color:var(--acc)}
+.tbl .num{font-family:"Cinzel",serif}
+@media(max-width:700px){.tbl.rwd thead{display:none}.tbl.rwd tr{display:grid;padding:.75rem 1rem;border-bottom:1px solid var(--line)}.tbl.rwd td{display:flex;gap:1rem;padding:.25rem 0;border:0}.tbl.rwd td::before{content:attr(data-l);flex:none;width:6.5em;color:var(--sub);font-size:.8125rem}}
+
+/* 時段格 */
+.date-row{display:flex;gap:.5rem;overflow-x:auto;padding-bottom:.25rem;margin-bottom:1.5rem}
+.date-btn{flex:none;display:grid;gap:.125rem;place-items:center;width:4.5rem;padding:.625rem 0;border:1px solid var(--line);border-radius:.75rem;background:var(--card);color:var(--ink);cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.date-btn small{font-size:.75rem;color:var(--sub)}
+.date-btn b{font:700 1.375rem/1 "Cinzel",serif}
+.date-btn:hover{border-color:var(--acc)}
+.date-btn[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc);background:#1A2B47}
+.room{padding:1.25rem;border:1px solid var(--line);border-radius:.875rem;background:var(--card)}
+.room+.room{margin-top:1rem}
+.room h3{display:flex;justify-content:space-between;gap:1rem;margin:0 0 1rem;font:700 1.125rem/1.3 "Noto Serif TC",serif}
+.room h3 small{font:400 .8125rem/1.6 "Noto Sans TC",sans-serif;color:var(--sub)}
+.slots{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr))}
+.slot{display:grid;gap:.25rem;padding:1rem;border:1px solid var(--line);border-radius:.75rem;background:transparent;color:var(--ink);text-align:left;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.slot b{font-size:1rem}
+.slot span{font-size:.8125rem;color:var(--sub)}
+.slot:hover{border-color:var(--acc)}
+.slot[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc);background:#1A2B47}
+.slot:disabled{cursor:not-allowed;opacity:.5;background:repeating-linear-gradient(135deg,transparent 0 8px,rgba(125,139,163,.1) 8px 16px)}
+.slot .sb{justify-self:start;margin-top:.25rem}
+
+/* 店家卡 */
+.store-card{display:grid;gap:.75rem;padding:1.5rem;border:1px solid var(--line);border-radius:1rem;background:var(--card);color:var(--ink);text-decoration:none;transition:box-shadow .25s,border-color .25s}
+.store-card:hover,.store-card:focus-visible{color:var(--ink);border-color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc),0 0 26px rgba(110,168,255,.18);outline:none}
+.store-card h3{margin:0;font:700 1.25rem/1.3 "Noto Serif TC",serif}
+.store-card p{margin:0;color:var(--sub);font-size:.875rem}
+.store-card .go{display:flex;justify-content:space-between;align-items:center;padding-top:.75rem;border-top:1px dashed var(--line);font-size:.875rem;color:var(--acc)}
+
+/* 玩家檔案 */
+.pf{display:grid;gap:.375rem;margin:0;font-size:.875rem}
+.pf>div{display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:.75rem}
+.pf dt{color:var(--sub);font-weight:400}
+.pf dd{margin:0}
+.locked{display:grid;place-items:center;gap:.75rem;padding:2.5rem 1.5rem;border:1.5px dashed var(--line);border-radius:.875rem;text-align:center;color:var(--sub)}
+.s-grid>.locked{grid-column:1/-1}
+.locked .bi{font-size:2rem;color:var(--acc)}
+
+/* 掃碼 */
+.scanner{position:relative;aspect-ratio:1;max-width:360px;margin:0 auto;border-radius:1.25rem;background:radial-gradient(circle,#13284A,#050A14);overflow:hidden}
+.scanner::before{content:"";position:absolute;inset:18%;border:3px solid var(--acc);border-radius:1rem;box-shadow:0 0 0 999px rgba(3,6,13,.45)}
+.scanner::after{content:"";position:absolute;left:20%;right:20%;top:50%;height:2px;background:var(--acc);box-shadow:0 0 16px var(--acc);animation:scan 2.4s ease-in-out infinite alternate}
+@keyframes scan{from{top:22%}to{top:78%}}
+@media(prefers-reduced-motion:reduce){.scanner::after{animation:none}}
+.scanner p{position:absolute;left:0;right:0;bottom:1rem;margin:0;text-align:center;font-size:.875rem;color:var(--sub)}
+.scan-result{display:flex;gap:1rem;align-items:flex-start;padding:1.25rem;border-radius:1rem;border:1.5px solid var(--ok);background:rgba(95,212,164,.08)}
+.scan-result .bi{font-size:2rem;color:var(--ok)}
+.scan-result.bad{border-color:var(--bad);background:rgba(255,122,133,.08)}
+.scan-result.bad .bi{color:var(--bad)}
+.scan-result h3{margin:0 0 .25rem;font:700 1.25rem/1.3 "Noto Serif TC",serif}
+.scan-result p{margin:0;color:var(--sub)}
+
+/* 頁尾 */
+.foot{margin-top:auto;padding-block:3rem 2rem;border-top:1px solid var(--line);background:#050A14;font-size:.875rem}
+.foot-grid{display:grid;gap:2rem}
+@media(min-width:768px){.foot-grid{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}}
+.foot h2{font:600 .9375rem/1.4 "Cinzel","Noto Serif TC",serif;margin:0 0 .75rem;letter-spacing:.06em}
+.foot ul{margin:0;padding:0;list-style:none;display:grid;gap:.375rem}
+.foot a{color:var(--sub);text-decoration:none}
+.foot a:hover{color:var(--ink)}
+.foot p{color:var(--sub);margin:.75rem 0 0}
+.foot-copy{margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid var(--line);color:var(--muted);font-size:.8125rem}
+.text-ink{color:var(--ink)!important}.tbl td:first-child{white-space:nowrap}
+
+/* 日期欄位：圖示白色；點欄位跳出日曆，也可以直接輸入 */
+input[type=date],input[type=datetime-local],input[type=time]{color-scheme:dark}
+input::-webkit-calendar-picker-indicator{cursor:pointer} /* color-scheme:dark 已經讓時鐘變白色，不用再反轉顏色 */
+.datefield{position:relative}
+.datefield-box{position:relative}
+.datefield-box .form-control{padding-right:2.75rem;cursor:pointer}
+.datefield-btn{position:absolute;right:.25rem;top:50%;transform:translateY(-50%);width:2.5rem;height:2.5rem;border:0;background:none;color:#fff;font-size:1.0625rem}
+.datefield-btn:hover{color:var(--acc)}
+.datepop{position:absolute;z-index:30;top:calc(100% + .375rem);left:0;width:18.5rem;max-width:calc(100vw - 2rem);padding:.875rem;border:1px solid var(--acc);border-radius:.875rem;background:#0F1A2E;box-shadow:0 16px 40px rgba(0,0,0,.55)}
+.datepop-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:.5rem}
+.datepop-head b{font-family:"Noto Serif TC",serif}
+.datepop button{border:0;background:none;color:var(--ink);border-radius:.5rem}
+.datepop-head button{width:2.25rem;height:2.25rem}
+.datepop-head button:hover{background:#1A2B47}
+.datepop-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:.125rem;text-align:center}
+.datepop-grid small{font-size:.75rem;color:var(--sub);padding:.25rem 0}
+.datepop-grid button{height:2.25rem;font:600 .875rem/1 "Cinzel","Noto Sans TC",serif}
+.datepop-grid button:hover{background:#1A2B47}
+.datepop-grid button.today{box-shadow:inset 0 0 0 1px var(--line)}
+.datepop-grid button.on{background:var(--acc);color:var(--deep)}
+.datepop-foot{display:flex;justify-content:space-between;margin-top:.5rem;padding-top:.5rem;border-top:1px dashed var(--line)}
+.datepop-foot button{padding:.375rem .625rem;font-size:.875rem;color:var(--acc)}
+.datepop-foot button:hover{background:#1A2B47}
+.note .sb .bi{color:inherit;font-size:inherit;margin:0}
+.store-card[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc);background:#1A2B47}
+.store-card[aria-pressed=true] h3::after{content:" \F26E";font-family:bootstrap-icons;color:var(--acc);font-size:1rem}
+#stores{grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
+.two-col>*{min-width:0}
+.stack>*,section{min-width:0}
+
+/* 下方的小提示（js/ui.js 的 showToast） */
+.toast-tip{position:fixed;pointer-events:none;left:50%;bottom:2rem;transform:translate(-50%,1rem);opacity:0;z-index:2000;display:flex;align-items:center;gap:.6rem;padding:.85rem 1.25rem;border-radius:.75rem;background:#12203d;border:1px solid rgba(120,170,255,.45);color:var(--ink);box-shadow:0 12px 32px rgba(0,0,0,.45);transition:opacity .2s,transform .2s;font-weight:500}
+.toast-tip.on{opacity:1;transform:translate(-50%,0)}
+.toast-tip .bi{color:var(--acc);font-size:1.15rem}
+/* 分頁 */
+.pager{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem;margin-top:1rem}
+.pager-btns{display:flex;gap:.4rem}
+.pg{min-width:2.5rem;height:2.5rem;padding:0 .6rem;border-radius:.5rem;border:1px solid rgba(150,180,230,.25);background:transparent;color:var(--ink);font-family:inherit}
+.pg:hover:not(:disabled){border-color:rgba(150,190,255,.7)}
+.pg[aria-current=page]{background:rgba(90,150,255,.18);border-color:var(--acc);color:var(--ink);font-weight:700}
+.pg:disabled{opacity:.35;cursor:not-allowed}
+/* 我的報名・手機版：長條形票券，點「看票券」再展開 */
+@media(max-width:767.98px){
+  .order{grid-template-columns:4.5rem minmax(0,1fr);gap:.75rem 1rem;padding:1rem;align-items:start}
+  .order .cover{width:4.5rem;aspect-ratio:3/4;padding:.25rem;align-self:stretch;max-height:7rem}
+  .order .cover-title{font-size:.8125rem;letter-spacing:.02em;writing-mode:vertical-rl;line-height:1.1}
+  .order .cover .bi-cover{display:none}
+  .order h3{font-size:1rem}
+  .order-meta{font-size:.8125rem}
+  .order-badges{margin-top:.5rem;gap:.375rem}
+  .order-act{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;min-width:0;padding-top:.75rem;border-top:1px dashed var(--line)}
+  .order-act .price{text-align:left}
+  .order .ticket{border-radius:.875rem}
+  .order .ticket-main{padding:1rem}
+  .order .ticket-qr{padding:1.25rem}
+  .order .qr{width:160px;height:160px}
+  .order .ticket .dl>div{grid-template-columns:1fr;gap:.25rem;padding:.5rem 0}
+  .order .ticket .dl dd{font-size:.875rem}
+}
+/* Google 登入與驗收帳號 */
+.btn-google{display:flex;align-items:center;justify-content:center;gap:.75rem;width:100%;min-height:3.25rem;padding:.75rem 1.25rem;border:1px solid #DADCE0;border-radius:.75rem;background:#fff;color:#1F1F1F;font:600 1.0625rem/1 "Noto Sans TC",sans-serif;transition:box-shadow .2s}
+.btn-google:hover{box-shadow:0 0 0 3px rgba(110,168,255,.45)}
+.btn-google .g-mark{display:grid;place-items:center;width:1.5rem;height:1.5rem;color:#4285F4;font-size:1.25rem}
+.acc-login summary{display:flex;align-items:center;gap:.6rem;cursor:pointer;font-weight:600;list-style:none}
+.acc-login summary::-webkit-details-marker{display:none}
+.acc-login summary .bi{color:var(--acc)}
+.acc-login[open] summary{padding-bottom:.75rem;border-bottom:1px dashed var(--line)}
+/* 日曆：年份下拉 */
+.datepop-ym{display:flex;align-items:center;gap:.5rem}
+.datepop-ym select{appearance:auto;border:1px solid var(--line);border-radius:.5rem;background:#13223D;color:var(--ink);padding:.25rem .375rem;font:600 .9375rem/1.2 "Noto Sans TC",sans-serif}
+.datepop-ym b{font-family:"Noto Serif TC",serif}
+.apply-date{max-width:22rem}
+
+/* 平板寬度：選單項目較多時不要折成兩行 */
+.site-header .nav-text,.site-header .btn-text{white-space:nowrap}
+@media(min-width:992px) and (max-width:1199.98px){.site-nav .nav-link .bi{display:none}}
+
+/* 輸入欄位：點下去只有細藍線（全站共用） */
+.form-control:focus,.form-select:focus{border-color:var(--acc);box-shadow:0 0 0 1px rgba(110,168,255,.35)}
+.form-control.is-invalid:focus,.form-select.is-invalid:focus{border-color:var(--bad);box-shadow:0 0 0 1px rgba(255,122,133,.35)}
+
+/* 首頁「篩選」按鈕：外框跟旁邊的欄位一樣；滑過變藍，按下變亮並縮一下 */
+.btn-filter{--bs-btn-border-color:#8797B0;--bs-btn-hover-border-color:var(--acc);--bs-btn-hover-bg:#1A2B47;--bs-btn-active-border-color:var(--acc);--bs-btn-active-bg:var(--acc);--bs-btn-active-color:var(--deep);min-height:2.875rem;border-width:1.5px;transition:background-color .15s,border-color .15s,color .15s,transform .1s}
+.btn-filter:active{transform:scale(.95)}
+
+/* 場次詳情：主持人介紹 */
+.host-head h2{margin:0;font:700 1.375rem/1.3 "Noto Serif TC",serif}
+.host-stats{grid-template-columns:1fr 1fr;gap:.75rem;margin-block:1.25rem}
+.host-stats .stat{padding:.875rem 1rem}
+.host-stats .stat b{font-size:1.625rem}
+.host-sub{margin:1.5rem 0 .75rem;font-size:1.0625rem}
+.host-close{box-sizing:border-box;width:2.75rem;height:2.75rem;padding:0;border:1.5px solid #8797B0;border-radius:50%;background-size:.875rem}
+.host-close:hover{opacity:1;border-color:var(--acc)}
+/* 下方報名列：手機版一直都在；電腦版只在右欄的報名按鈕捲出畫面時出現 */
+@media(min-width:992px){
+  .mobile-bar{transition:transform .2s,visibility .2s}
+  .mobile-bar.is-off{transform:translateY(120%);visibility:hidden}
+  body:has(.mobile-bar) .foot{padding-bottom:7rem}
+}
+
+/* 欄位的錯誤提示：放在欄位名稱右邊，同一行放不下就用 … 收掉，不會撐高 */
+label.form-label,[data-label-for]{display:flex;align-items:center;white-space:nowrap}
+.field-error{display:inline-flex;align-items:center;gap:.3rem;min-width:0;margin-left:.625rem;font:500 .8125rem/1 "Noto Sans TC",sans-serif;color:var(--bad)}
+.field-error .bi{flex:none;font-size:.9375rem;line-height:1}
+.field-error .bi::before{display:block;line-height:1}
+.field-error>span{overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+.form-control.is-invalid,.form-select.is-invalid{border-width:1.5px;border-color:var(--bad)}
+.form-control.is-invalid{background-image:none}
+input[type=time].is-invalid{padding-right:1rem}
+.form-select.is-invalid:not([multiple]):not([size]){--bs-form-select-bg-icon:none;padding-right:3rem}
+
+/* 滑鼠移過去、按下去都是同一個淺藍底 */
+.btn-soft{transition:background-color .15s,border-color .15s}
+.btn-soft:hover,.btn-soft:focus-visible,.btn.btn-soft:active,.btn-soft.is-pressed{background:rgba(110,168,255,.22);border-color:var(--acc);color:var(--ink)}
+
+/* 登入頁。第一次登入填資料（.is-first）：電腦版跟個人資料（profile.html）同版面，手機版是單欄 */
+.login-box{padding-top:4rem}
+#main:not(.is-first) .login-box{max-width:560px}
+@media(max-width:991.98px){.login-box{max-width:560px}}
+.first-top{display:none}
+.first-submit{width:100%}
+@media(min-width:992px){
+  .is-first .first-top{display:block}
+  .is-first .login-intro{display:none}
+  .is-first .login-box{padding-top:2.5rem}
+  .is-first .stitch{outline:0}
+  .first-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:start}
+  .first-grid>div{margin:0!important}
+  .first-submit{width:auto}
+}
+
+/* 系統帶出來的數字：只顯示，點了不會有反應 */
+.fixed-value{display:flex;align-items:center;min-height:2.875rem;margin:0;font-weight:700;cursor:default;user-select:none}
+
+/* 店家設定：包廂列表，一間一列，點開才看到時段 */
+.room-list .accordion-button{gap:.25rem 1.5rem;color:var(--ink)}
+.room-list .accordion-button b{flex:1;min-width:0;font-size:1.125rem;overflow-wrap:anywhere}
+.room-list .accordion-button span{flex:none;font-size:.875rem;font-weight:400;color:var(--sub)}
+.room-list .accordion-button::after{margin-left:0}
+#roomPanel{scroll-margin-top:7.5rem}
+.slot-list{margin:0 0 .5rem;padding:0;list-style:none}
+.slot-list li{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:.25rem 1rem;align-items:center;padding:.375rem 0;border-top:1px dashed var(--line);font-size:.9375rem}
+.slot-list li>b{overflow-wrap:anywhere}
+.slot-block{margin-bottom:.75rem;padding:1rem;border:1px solid var(--line);border-radius:.75rem}
+.slot-block [data-remove-slot]{margin-top:.5rem}
+@media(max-width:575.98px){.slot-list li{grid-template-columns:minmax(0,1fr) auto}}

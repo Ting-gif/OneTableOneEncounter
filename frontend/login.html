@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>登入｜一桌一會</title>
+    <meta name="theme-color" content="#070D1A" />
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Jost:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/dark-mystery.css" />
+    <link rel="stylesheet" href="css/app.css" />
+  </head>
+  <body>
+    <div class="d-flex flex-column min-vh-100">
+      <a class="skip-link" href="#main">跳至主要內容</a>
+      <header class="site-header" id="siteHeader"></header>
+      <main id="main" class="flex-grow-1" tabindex="-1">
+        <!-- 第一次登入填資料時，電腦版用跟個人資料（profile.html）一樣的版面；手機版維持原本的樣子（樣式在 app.css 的 .is-first） -->
+        <div class="page-top first-top">
+          <div class="container">
+            <h1>填寫資料</h1>
+            <p class="lead-sub">第一次登入，補一下資料就能報名。遊戲取向可以不填，填了能幫主持人更快認識你。</p>
+          </div>
+        </div>
+        <section class="container body-pad login-box">
+          <h1 class="mb-2 login-intro">登入</h1>
+          <p class="text-sub mb-4 login-intro">不登入也能看首頁和場次，要登入才能報名。系統會依帳號身分帶你到玩家、主持人或店家的畫面。</p>
+
+          <div class="panel stitch" id="viewLogin">
+            <button class="btn-google" type="button" id="gBtn">
+              <span class="g-mark" aria-hidden="true"><i class="bi bi-google"></i></span>使用 Google 登入
+            </button>
+            <p class="small-note mt-3 mb-0">
+              第一次登入會請你填暱稱、真實姓名、電話和生日，之後就不用再填。從場次詳情按「我要報名」過來的話，登入後會回到報名表。
+            </p>
+          </div>
+
+          <div class="two-col" id="viewFirst" hidden>
+            <form class="panel stitch" id="firstForm" novalidate>
+              <h2 class="panel-title d-lg-none"><i class="bi bi-person-plus" aria-hidden="true"></i>第一次登入，補一下資料</h2>
+              <div class="person mb-4 d-lg-none">
+                <span class="avatar"><i class="bi bi-google" aria-hidden="true"></i></span>
+                <div>
+                  <h3 id="googleEmail"></h3>
+                  <p>Google 只提供信箱，其他資料請自己填</p>
+                </div>
+              </div>
+              <div class="form-section">
+                <h2 class="d-none d-lg-block">基本資料</h2>
+                <p class="d-none d-lg-block">報名與報到會用到，請填真實資料。</p>
+                <div class="first-grid">
+                  <div class="d-none d-lg-block">
+                    <label class="form-label" for="fEmail">信箱（Google 帳號）</label><input id="fEmail" class="form-control" type="email" readonly />
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label" for="fNick">暱稱<span class="req">必填</span></label
+                    ><input id="fNick" class="form-control" placeholder="例如：小明" />
+                    <div class="form-text d-lg-none">主持人和店家看得到，其他玩家看不到</div>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label" for="fName">真實姓名<span class="req">必填</span></label
+                    ><input id="fName" class="form-control" autocomplete="name" />
+                    <div class="form-text d-lg-none">只有店家在成團後看得到</div>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label" for="fTel">電話<span class="req">必填</span></label
+                    ><input id="fTel" class="form-control" type="tel" inputmode="tel" placeholder="0912-345-678" />
+                  </div>
+                  <div class="mb-2">
+                    <div class="datefield">
+                      <label class="form-label" for="fBirth">生日<span class="req">必填</span></label>
+                      <div class="datefield-box">
+                        <input
+                          id="fBirth"
+                          class="form-control"
+                          type="text"
+                          inputmode="numeric"
+                          autocomplete="off"
+                          placeholder="YYYY/MM/DD"
+                          value=""
+                          data-date
+                          data-view="2000/01"
+                          data-y-from="1940"
+                          data-y-to="2020"
+                          aria-haspopup="dialog"
+                          aria-controls="fBirthPop"
+                        /><button class="datefield-btn" type="button" data-date-btn aria-label="開啟日曆" tabindex="-1">
+                          <i class="bi bi-calendar3" aria-hidden="true"></i>
+                        </button>
+                      </div>
+                      <div class="datepop" id="fBirthPop" role="dialog" aria-label="選擇日期" hidden></div>
+                      <div class="form-text">送出後不能自己修改，請確認沒有打錯。</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="form-section">
+                <h2>遊戲取向（選填）</h2>
+                <p>可以先跳過，之後在個人資料補。主持人在你報名的場次看得到這些內容。</p>
+                <p class="form-label mb-2">經驗</p>
+                <div class="opt-grid" id="experience"></div>
+                <p class="form-label mb-2 mt-4">遊戲傾向</p>
+                <div class="opt-grid" id="tendencies"></div>
+                <p class="form-label mb-2 mt-4">偏好類型</p>
+                <div class="opt-grid" id="genres"></div>
+                <p class="form-label mb-2 mt-4">不接受的內容</p>
+                <div class="opt-grid" id="contentLimits"></div>
+                <p class="form-label mb-2 mt-4">能否反串</p>
+                <div class="opt-grid" id="crossGender"></div>
+                <label class="form-label mt-4" for="fNote">備註</label
+                ><textarea id="fNote" class="form-control" rows="2" placeholder="例如：怕黑，恐怖本請留一盞燈"></textarea>
+              </div>
+              <button class="btn btn-primary btn-lg mt-4 first-submit" type="submit">完成，開始找場次</button>
+              <p class="small-note mt-3 mb-0">暱稱、電話和遊戲取向之後都能在個人資料修改。</p>
+            </form>
+            <aside class="sticky-side d-none d-lg-block">
+              <div class="panel">
+                <h2 class="panel-title"><i class="bi bi-eye" aria-hidden="true"></i>誰看得到什麼</h2>
+                <dl class="dl">
+                  <div>
+                    <dt>主持人</dt>
+                    <dd>暱稱與遊戲取向，<b>看不到</b>真實姓名和電話</dd>
+                  </div>
+                  <div>
+                    <dt>店家</dt>
+                    <dd>場次已付款人數達最低人數後，看得到聯絡資料與遊戲取向</dd>
+                  </div>
+                </dl>
+              </div>
+            </aside>
+          </div>
+
+          <details class="panel mt-4 acc-login" id="accBox">
+            <summary><i class="bi bi-person-lock" aria-hidden="true"></i>驗收帳號登入<span class="small-note ms-auto">教練驗收用</span></summary>
+            <form class="mt-3" id="accountForm" novalidate>
+              <p class="small-note">只有玩家、主持人、店家 3 組驗收帳號，帳號密碼另外提供。</p>
+              <div class="mb-3">
+                <label class="form-label" for="aId">帳號</label
+                ><input id="aId" class="form-control" autocomplete="username" type="email" placeholder="信箱" />
+              </div>
+              <div class="mb-4">
+                <label class="form-label" for="aPw">密碼</label
+                ><input id="aPw" class="form-control" type="password" autocomplete="current-password" />
+              </div>
+              <button class="btn btn-outline-light btn-lg w-100" type="submit">登入</button>
+            </form>
+          </details>
+        </section>
+      </main>
+      <footer class="foot" id="siteFooter"></footer>
+    </div>
+    <script src="js/vendor/bootstrap.bundle.min.js"></script>
+    <script type="module" src="js/pages/login.js"></script>
+  </body>
+</html>
